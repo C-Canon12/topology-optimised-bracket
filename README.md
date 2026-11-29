@@ -2,9 +2,13 @@
 
 Simulation-driven redesign of a structural bracket: topology optimisation to remove material, then FEA to confirm the new geometry still carries the load. The goal was lower mass and material use while keeping the load paths and a geometry that can be manufactured, specifically by additive manufacturing.
 
-![Optimised vs baseline](analysis/results.svg)
+![Baseline vs topology-optimised bracket](images/geometry-comparison.jpg)
+
+*Left: baseline bracket, 48.69 g. Right: topology-optimised bracket, 23.77 g. Material is concentrated into a truss along the main load paths and removed from low-stress zones.*
 
 ## Results
+
+![Optimised vs baseline](analysis/results.svg)
 
 | Metric | Baseline | Optimised | Change |
 |---|---:|---:|---:|
@@ -15,6 +19,12 @@ Simulation-driven redesign of a structural bracket: topology optimisation to rem
 | Stiffness per unit mass | 1.0× | 9.4× | |
 
 Stiffness per unit mass assumes both designs were checked under the same load case, so stiffness ∝ 1 / displacement.
+
+## FEA validation
+
+![FEA comparison: stress distribution and displacement, baseline vs optimised](images/fea-comparison.jpg)
+
+*Stress distribution and displacement plots for both designs, with the summary results table.*
 
 ## Workflow
 
@@ -35,6 +45,8 @@ Stiffness per unit mass assumes both designs were checked under the same load ca
 |---|---|
 | `analysis/results.py` | Recomputes the comparison table and regenerates `results.svg` (Python 3, no dependencies) |
 | `analysis/results.svg` | Before/after chart used above |
+| `images/geometry-comparison.jpg` | Baseline vs optimised geometry (CAD) |
+| `images/fea-comparison.jpg` | FEA stress and displacement comparison |
 
 ```bash
 python analysis/results.py
